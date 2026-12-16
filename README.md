@@ -1,3 +1,8 @@
-# TDS GA6 night chart
+# TDS GA6 Revenue Report
 
-report.json is published here automatically when the chart opens.
+Assignment ID: `69fd5186f561f78bbfa63331`
+
+This repo contains exact daily revenue values extracted from an interactive line chart (TDS Revenue Observatory assessment).
+Each data point (D01–D12) had its exact revenue encoded as a small PNG image embedded in the page's JavaScript.
+The base64 PNG images were decoded and read visually to obtain whole-dollar revenue figures.
+Results are published in `report.json` as a mapping of date codes to integer dollar values.
