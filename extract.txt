@@ -1,29 +1,32 @@
 Extraction method:
-1. Read questionData.raw (the chart HTML page).
-2. Located the embedded JSON in the <script> tag:
-   const {type,points}={...};
-   Each point has: label (D01-D12), bucket (chart position), and image (base64-encoded PNG).
-3. The images contain the exact revenue as rendered digits (not approximated from bucket position).
-4. Decoded each base64 PNG and visually read the digits:
-   D01 → 61899
-   D02 → 26172
-   D03 → 12995
-   D04 → 57194
-   D05 → 22746
-   D06 → 72014
-   D07 → 29072
-   D08 → 64514
-   D09 → 12919
-   D10 → 68277
-   D11 → 49685
-   D12 → 58700
-5. Assignment ID taken from the page: 69fd5186f561f78bbfa63331
 
-Reproducible script (Python):
+1. Read questionData.raw (the chart HTML page).
+2. The page embeds a JSON object in a <script type="module"> block:
+   const {type,points} = {...}
+   Each point has: label (D01-D12), bucket (chart position), and image (base64 PNG).
+3. The `image` field for each point is a small PNG rendering the exact dollar revenue as digits.
+4. Decoded each base64 image and read the digits visually:
+   D01: 61899
+   D02: 26172
+   D03: 12995
+   D04: 57194
+   D05: 22746
+   D06: 72014
+   D07: 29072
+   D08: 64514
+   D09: 12919
+   D10: 68277
+   D11: 49685
+   D12: 58700
+5. Assignment ID extracted from the page: 69fd5186f561f78bbfa63331
+
+Python snippet to extract images:
   import base64, json, re
-  html = open('questionData.raw').read()
-  data = json.loads(re.search(r'const \{type,points\}=(\{.*?\});', html, re.DOTALL).group(1))
+  with open("questionData.raw") as f: content = f.read()
+  match = re.search(r'const \{type,points\}=(\{.*?\});', content, re.DOTALL)
+  data = json.loads(match.group(1))
   for p in data['points']:
-      img_bytes = base64.b64decode(p['image'].split(',')[1])
-      open(f"/tmp/img_{p['label']}.png", 'wb').write(img_bytes)
-  # Then visually read each PNG for the revenue value.
+      img_data = p['image'].split(',')[1]
+      with open(f"{p['label']}.png", "wb") as f:
+          f.write(base64.b64decode(img_data))
+  # Then read digit values from each PNG image

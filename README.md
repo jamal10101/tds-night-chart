@@ -1,8 +1,7 @@
 # TDS GA6 Revenue Report
 
-Assignment ID: `69fd5186f561f78bbfa63331`
+This repo contains exact daily revenue values extracted from an interactive chart (assignment `69fd5186f561f78bbfa63331`).
 
-This repo contains exact daily revenue values extracted from an interactive line chart (TDS Revenue Observatory assessment).
-Each data point (D01–D12) had its exact revenue encoded as a small PNG image embedded in the page's JavaScript.
-The base64 PNG images were decoded and read visually to obtain whole-dollar revenue figures.
-Results are published in `report.json` as a mapping of date codes to integer dollar values.
+The chart page embeds a JSON array in a `<script>` block where each data point includes a base64-encoded PNG image showing the precise whole-dollar revenue value as rendered digits. Each image was decoded and the digit values were read directly from the PNG.
+
+Values cover date codes D01–D12 and are reported as whole-dollar integers in `report.json`.
